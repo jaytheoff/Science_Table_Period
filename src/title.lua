@@ -2,11 +2,11 @@ local title = {}
 
 local lg = love.graphics
 local font
+local title_font
 
 local element_img
 local element_img_y = 200
 local target_scene
-local logo_img
 
 local start_btn = {
   x = 250,
@@ -22,6 +22,7 @@ local start_btn = {
   }
 }
 local time = 0
+
 -- get bbox for an object
 function getBbox(obj)
   return {
@@ -72,10 +73,10 @@ title.draw = function()
     lg.setColor(14 / 255 , 14 / 255, 28 / 255,1)
     lg.rectangle("fill", 0, 0, 1024, 50)
     lg.rectangle("fill", 0, 600, 1024, 120)
+  drawOutLinedTitle("Le tableau périodique - Les Lanthanides", 90)
 
     lg.setColor(1,1,1,1)
     lg.draw(logo_img, 150, 50, 0, 1.2, 1.2)
-
     lg.print("Par: Jean Junior, Farhan Et Raul", 15, 15)
 
     if start_btn.highlighted then
