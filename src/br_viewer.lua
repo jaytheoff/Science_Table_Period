@@ -5,7 +5,8 @@ local titleFont
 local bodyFont
 
 local currentElement = 1
-local element = {
+local elements = {
+       {
        name = "Lanthane",
         symbol = "La",
         number = 57,
@@ -111,14 +112,12 @@ local element = {
     }
 }
 
-}
-
 
 br_viewer.enter = function()
-    titlefont = lg.newFont("assets/Qdbettercomicsansbold-511d8.ttf", 38)
-    bodyfont = lg.newFont("assets/LiberationSerif-Regular.ttf", 24)
+    titleFont = lg.newFont("assets/Qdbettercomicsansbold-511d8.ttf", 38)
+    bodyFont = lg.newFont("assets/LiberationSerif-Regular.ttf", 24)
 
- for_, element in ipairs(elements) do
+for _, element in ipairs(elements) do
     if element.image then
     local success, result = pcall(lg.newImage, element.image)
 
@@ -150,7 +149,7 @@ elseif key == "left" then
             currentElement = #elements
         end
 
-elseift key == "escape" then
+elseif key == "escape" then
     GamestateManager:setState(require("src.menu")) 
 end
 end
@@ -169,7 +168,7 @@ for shell = 1, #element.shells do
     lg.setColor(0.4, 0.7, 1, 1)
     lg.circle("line", centerX, centerY, radius)
 
-    local electrons = elements.shells[shell]
+    local electrons = element.shells[shell]
 
     -- Dessiner les électrons
     for i = 1, electrons do
