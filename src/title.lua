@@ -43,9 +43,9 @@ title.enter = function()
     lg.setFont(font)
 
     element_img = lg.newImage("assets/imgs/Elements/Lanthanium_.png")
-    logo_img = lg.newImage("assets/imgs/Title.png")
+    logo_img = lg.newImage("assets/imgs/Titles/Title.png")
 
-    target_scene = require('src.menu')
+    target_scene = require('src.desc')
 
     print("MASTER DEBUG: INITATING SCENE! -> TITLE SCREEN ")
 end
@@ -66,24 +66,17 @@ title.draw = function()
 
     lg.clear(25 / 255, 24 / 255, 41 / 255)
 
-    lg.setColor(1,1,1,1)
-    lg.draw(element_img, 332, element_img_y)
-
     lg.setColor(14 / 255 , 14 / 255, 28 / 255,1)
-    lg.rectangle("fill", 0, 0, 1024, 50)
-    lg.rectangle("fill", 0, 600, 1024, 120)
+    lg.rectangle("fill", 0, 0, 1024, 120)
+    lg.rectangle("fill", 0, 650, 1024, 120)
 
     lg.setColor(1,1,1,1)
-    lg.draw(logo_img, 150, 50, 0, 1.2, 1.2)
+
+    lg.draw(element_img, 332, element_img_y)
+    lg.draw(logo_img, 190, 40, 0, 1.2, 1.2)
 
     lg.print("Par: Jean Junior, Farhan Et Raul", 15, 15)
-
-    if start_btn.highlighted then
-        lg.setColor(50 / 255, 70 / 255, 1, 1)
-    else
-        lg.setColor(1, 1, 1, 1)
-    end
-    lg.print("Click/Cliquez !", 430, 650)
+    lg.print("Click/Cliquez !", 430, 700)
 
     -- Hitbox Area for clicking
         --lg.setLineWidth(6)

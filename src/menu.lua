@@ -3,12 +3,13 @@ local menu = {}
 local lg = love.graphics
 local font
 
+local logo_img
+
 menu.enter = function()
     print("MASTER DEBUG: INITATING SCENE! -> MENU SCREEN ")
 
     font = lg.newFont("assets/LiberationSerif-Bold.ttf",25)
     lg.setFont(font)
-
 end
 
 menu.update = function()
