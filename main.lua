@@ -13,3 +13,7 @@ end
 love.draw = function()
     GamestateManager:draw()
 end
+
+love.keypressed = function(key, scancode, isrepeat)
+    GamestateManager:keypressed(key, scancode, isrepeat)
+end
