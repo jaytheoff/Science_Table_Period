@@ -1,10 +1,12 @@
 local br_viewer = {}
 
+local global = require('src.global')
 local lg = love.graphics
 local titleFont
 local bodyFont
 
-local currentElement = 1
+local logo_img
+local currentElement = 71
 local elements = {
        {
        name = "Lanthane",
@@ -52,7 +54,8 @@ local elements = {
         name = "Europium",
         symbol = "Eu",
         number = 63,
-        shells = {2, 8, 18, 25, 8, 2}
+        shells = {2, 8, 18, 25, 8, 2},
+        image = "assets/imgs/Elements/Europium_.png"
     },
     {
         name = "Gadolinium",
@@ -114,9 +117,10 @@ local elements = {
 
 
 br_viewer.enter = function()
+    currentElement = global.selected_element - 56
     titleFont = lg.newFont("assets/Qdbettercomicsansbold-511d8.ttf", 38)
-    bodyFont = lg.newFont("assets/LiberationSerif-Regular.ttf", 24)
-
+    bodyFont = lg.newFont("assets/Qdbettercomicsansbold-511d8.ttf", 24)
+    logo_img = lg.newImage("assets/imgs/Titles/Model_Bohr_Rutherford_title.png")
 for _, element in ipairs(elements) do
     if element.image then
     local success, result = pcall(lg.newImage, element.image)
@@ -133,42 +137,33 @@ end
 
 
 -- Changer d'élément avec les flèches
-br_viewer.keypressed = function(key)
+br_viewer.keypressed = function(self, key)
 
 if key == "right" then
-    currentElement = currentElement + 1
-
-    if currentElement > #elements then
-        currentElement = 1
-end
-
+    currentElement = currentElement % #elements + 1
 elseif key == "left" then
-    currentElement = currentElement - 1
-
- if currentElement < 1 then
-            currentElement = #elements
-        end
-
+    currentElement = (currentElement - 2) % #elements + 1
 elseif key == "escape" then
-    GamestateManager:setState(require("src.menu")) 
+    GamestateManager:setState(require("src.title")) 
 end
 end
 
 -- Dessiner le modèle de Bohr-Rutherford
-local function drawBohr(element)
+local function drawBohr(elements)
 
-local centerX= 720
-local centerY= 390
+local centerX= 800
+local centerY= 360
 
 -- Dessiner les couches électroniques
-for shell = 1, #element.shells do
+for shell = 1, #elements.shells do
 
     local radius = 35 + shell * 27
 
-    lg.setColor(0.4, 0.7, 1, 1)
+    lg.setColor(1, 1, 1, 1)
+    lg.setLineWidth(3)
     lg.circle("line", centerX, centerY, radius)
 
-    local electrons = element.shells[shell]
+    local electrons = elements.shells[shell]
 
     -- Dessiner les électrons
     for i = 1, electrons do
@@ -188,20 +183,24 @@ lg.setColor(0.9, 0.3, 0.3, 1)
 lg.circle("fill", centerX, centerY, 28)
 
 lg.setColor(1, 1, 1, 1)
-lg.printf(element.symbol, centerX - 25, centerY - 12, 50, "center")
+lg.printf(elements.symbol, centerX - 25, centerY - 12, 50, "center")
 end
 
 -- Afficher l"écran 
 br_viewer.draw = function()
 
-local element = elements[currentElement]
+lg.clear(25 / 255, 24 / 255, 41 / 255)
 
-lg.clear(25/255, 24/255, 41/255)
+-- Bande du haut
+lg.setColor(14 / 255, 14 / 255, 28 / 255, 1)
+lg.rectangle("fill", 0, 0, 1024, 50)
+lg.rectangle("fill", 0, 650, 1024, 120)
 
--- Titre
-lg.setFont(titleFont)
 lg.setColor(1, 1, 1, 1)
-lg.printf("Modele de Bohr-Rutherford", 0, 25, 1024, "center")
+lg.print("Bohr-RutherFord Viewer", 15, 15)
+lg.draw(logo_img, 215, 50, 0, 0.8, 0.8)
+
+local element = elements[currentElement]
 
 -- Nom et informations
  lg.setFont(bodyFont)
@@ -226,23 +225,20 @@ drawBohr(element)
 
 --Nombre d'électrons par couche
 lg.setColor(1, 1, 1, 1)
-lg.print("Electrons par couche :", 600, 600)
+lg.print("Electrons par couche :", 400, 520)
 
 local shellText = table.concat(element.shells," - ")
-lg.print(shellText, 600, 635)
+lg.print(shellText, 400, 565)
 
 --Navigation
 lg.setFont(bodyFont)
-lg.print("<Fleche gauche : precedent", 35, 700)
-lg.print("Fleche droite: suivant >", 650, 700)
-lg.print("ESC : Retour au menu", 380, 740)
+lg.print("<- precedent", 35, 700)
+lg.print("suivant ->", 870, 700)
+lg.print("ESC = Retour/Return", 380, 700)
 
 lg.setColor(1, 1, 1, 1)
+
 end
-
-
-return br_viewer
-
 
 
 return br_viewer
